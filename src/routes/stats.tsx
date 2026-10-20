@@ -47,9 +47,13 @@ function StatsPage() {
     const byType = MEDIA_TYPES.map((m) => {
       const list = items.filter((i) => i.type === m.id);
       const rated = list.filter((i) => i.rating > 0);
+      const singular: Record<string, string> = {
+        book: "Book", essay: "Essay", movie: "Movie", "tv-show": "TV Show",
+        documentary: "Documentary", music: "Music", podcast: "Podcast",
+      };
       return {
         id: m.id,
-        label: m.label.replace(/s$/, ""),
+        label: singular[m.id] ?? m.label,
         total: list.length,
         finished: list.filter((i) => i.status === "done").length,
         avg: rated.length ? rated.reduce((a, b) => a + b.rating, 0) / rated.length : 0,

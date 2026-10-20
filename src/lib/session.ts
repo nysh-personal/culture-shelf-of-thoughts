@@ -12,7 +12,6 @@ const listeners = new Set<() => void>();
 let started = false;
 
 function emit() {
-  console.log("[session] emit, listeners:", listeners.size);
   for (const l of listeners) l();
 }
 
@@ -25,7 +24,6 @@ function setState(patch: Partial<SessionState>) {
 export function initSession() {
   if (started || typeof window === "undefined") return;
   started = true;
-  console.log("[session] initSession start");
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED" || event === "INITIAL_SESSION") {
       setState({

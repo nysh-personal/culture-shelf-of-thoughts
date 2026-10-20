@@ -591,7 +591,7 @@ function RoundupDialog({ items, onClose }: { items: Item[]; onClose: () => void 
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl">Roundup — {items.length} entries</DialogTitle>
+          <DialogTitle className="font-display text-2xl">Roundup — {items.length} {items.length === 1 ? "entry" : "entries"}</DialogTitle>
         </DialogHeader>
         <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Roundup title" />
         <Textarea rows={3} placeholder="Optional intro (what month, why these…)…" value={intro} onChange={(e) => setIntro(e.target.value)} />
