@@ -62,6 +62,7 @@ export function useSession(): SessionState {
   useEffect(() => {
     initSession();
   }, []);
+  console.log("[session] useSession render, loading:", s.loading, "userId:", s.userId);
   return s;
 }
 
