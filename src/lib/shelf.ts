@@ -16,7 +16,8 @@ import { useItems, type Item } from "./media";
 export type { CollectionDto };
 
 export function useShelf() {
-  const { userId, loading } = useSession();
+  const session = useSession();
+  const { userId, loading } = session;
   const local = useItems();
   const qc = useQueryClient();
 
@@ -70,7 +71,7 @@ export function useShelf() {
     save,
     remove,
     signedIn: !!userId,
-    email: useSession().email,
+    email: session.email,
     loading: loading || (!!userId && cloud.isLoading),
   };
 }
