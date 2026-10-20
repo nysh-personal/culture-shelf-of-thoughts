@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, Star, Search, Trash2, ExternalLink, X, Loader2 } from "lucide-react";
+import { Plus, Star, Search, Trash2, ExternalLink, X, Loader2, Copy, Check } from "lucide-react";
+import { copyReview } from "@/lib/share";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -183,6 +184,7 @@ function Editor({ item, isNew, onClose, onSave, onDelete }: {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [newLink, setNewLink] = useState("");
+  const [copied, setCopied] = useState(false);
   const set = (p: Partial<Item>) => setIt((x) => ({ ...x, ...p }));
 
   const doSearch = async () => {
@@ -283,9 +285,14 @@ function Editor({ item, isNew, onClose, onSave, onDelete }: {
           </div>
         </div>
 
-        <div className="flex justify-between pt-2">
+        <div className="flex flex-wrap justify-between gap-2 pt-2">
           {!isNew ? <Button variant="ghost" onClick={onDelete}><Trash2 /> Delete</Button> : <span />}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" disabled={!it.title.trim()} onClick={async () => {
+              try { await copyReview(it); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
+            }}>
+              {copied ? <Check /> : <Copy />} {copied ? "Copied — paste into Substack" : "Copy for Substack"}
+            </Button>
             <Button variant="outline" onClick={onClose}>Cancel</Button>
             <Button disabled={!it.title.trim()} onClick={() => onSave(it)}>Save</Button>
           </div>
