@@ -23,9 +23,9 @@ export interface Item {
   id: string;
   type: MediaType;
   title: string;
-  creator?: string;
-  year?: string;
-  image?: string;
+  creator?: string | undefined;
+  year?: string | undefined;
+  image?: string | undefined;
   links: string[];
   status: Status;
   rating: number; // 0-5
