@@ -24,6 +24,7 @@ function setState(patch: Partial<SessionState>) {
 export function initSession() {
   if (started || typeof window === "undefined") return;
   started = true;
+  console.log("[session] initSession start");
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED" || event === "INITIAL_SESSION") {
       setState({
