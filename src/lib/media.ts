@@ -30,6 +30,8 @@ export interface Item {
   status: Status;
   rating: number; // 0-5
   thoughts: string;
+  tags: string[];
+  finishedAt?: string | undefined; // ISO date (yyyy-mm-dd)
   createdAt: number;
   updatedAt: number;
 }
@@ -41,7 +43,8 @@ export function useItems() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     try {
-      setItems(JSON.parse(localStorage.getItem(KEY) || "[]"));
+      const parsed: Item[] = JSON.parse(localStorage.getItem(KEY) || "[]");
+      setItems(parsed.map((i) => ({ ...i, tags: i.tags ?? [] })));
     } catch {}
     setReady(true);
   }, []);
