@@ -12,6 +12,7 @@ const listeners = new Set<() => void>();
 let started = false;
 
 function emit() {
+  console.log("[session] emit, listeners:", listeners.size);
   for (const l of listeners) l();
 }
 
