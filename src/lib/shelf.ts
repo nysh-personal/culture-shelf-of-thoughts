@@ -12,6 +12,8 @@ import {
 } from "./entries.functions";
 import { useItems, useSession, type Item } from "./media";
 
+export type { CollectionDto };
+
 export function useShelf() {
   const { userId, loading } = useSession();
   const local = useItems();

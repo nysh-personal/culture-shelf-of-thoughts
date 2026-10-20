@@ -216,7 +216,7 @@ function Index() {
                 {!signedIn && (
                   <p className="mt-3 text-sm text-muted-foreground">
                     Entries are saved in this browser only.{" "}
-                    <Link to="/auth" className="underline underline-offset-2">
+                    <Link to="/auth" search={{ redirect: undefined }} className="underline underline-offset-2">
                       Sign in
                     </Link>{" "}
                     to sync them across devices.

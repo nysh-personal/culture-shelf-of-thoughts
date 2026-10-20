@@ -48,7 +48,10 @@ function AuthPage() {
     setBusy("password");
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(null);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     done();
   };
 
@@ -60,8 +63,14 @@ function AuthPage() {
       options: { emailRedirectTo: window.location.origin },
     });
     setBusy(null);
-    if (error) return toast.error(error.message);
-    if (!data.session) return setAwaitConfirm(true);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    if (!data.session) {
+      setAwaitConfirm(true);
+      return;
+    }
     done();
   };
 
@@ -71,7 +80,10 @@ function AuthPage() {
       redirectTo: window.location.origin + "/reset-password",
     });
     setBusy(null);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Reset link sent — check your email");
     setMode("signin");
   };
