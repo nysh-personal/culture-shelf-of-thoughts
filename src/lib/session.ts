@@ -33,17 +33,13 @@ export function initSession() {
       });
     }
   });
-  void supabase.auth
-    .getSession()
-    .then(({ data }) => {
-      console.log("[session] getSession resolved, hasSession:", !!data.session);
-      setState({
-        userId: data.session?.user.id ?? null,
-        email: data.session?.user.email ?? null,
-        loading: false,
-      });
-    })
-    .catch((e) => console.error("[session] getSession failed:", e));
+  void supabase.auth.getSession().then(({ data }) => {
+    setState({
+      userId: data.session?.user.id ?? null,
+      email: data.session?.user.email ?? null,
+      loading: false,
+    });
+  });
 }
 
 const serverSnapshot: SessionState = { userId: null, email: null, loading: true };
@@ -60,7 +56,6 @@ export function useSession(): SessionState {
   useEffect(() => {
     initSession();
   }, []);
-  console.log("[session] useSession render, loading:", s.loading, "userId:", s.userId);
   return s;
 }
 
