@@ -38,7 +38,7 @@ export function SiteHeader() {
             </>
           ) : (
             <Button asChild size="sm">
-              <Link to="/auth">Sign in</Link>
+              <Link to="/auth" search={{ redirect: undefined }}>Sign in</Link>
             </Button>
           )}
         </div>

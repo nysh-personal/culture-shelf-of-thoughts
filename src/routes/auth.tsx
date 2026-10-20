@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>) => ({
-    redirect: typeof search.redirect === "string" ? search.redirect : undefined,
+    redirect: typeof search["redirect"] === "string" ? search["redirect"] : undefined,
   }),
   head: () => ({
     meta: [
@@ -94,8 +94,13 @@ function AuthPage() {
       redirect_uri: window.location.origin,
     });
     setBusy(null);
-    if (result.error) return toast.error(result.error.message ?? "Sign-in failed");
-    if (result.redirected) return;
+    if (result.error) {
+      toast.error(result.error.message ?? "Sign-in failed");
+      return;
+    }
+    if (result.redirected) {
+      return;
+    }
     done();
   };
 

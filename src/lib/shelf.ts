@@ -10,7 +10,8 @@ import {
   toggleCollectionEntry,
   type CollectionDto,
 } from "./entries.functions";
-import { useItems, useSession, type Item } from "./media";
+import { useSession } from "./session";
+import { useItems, type Item } from "./media";
 
 export type { CollectionDto };
 
